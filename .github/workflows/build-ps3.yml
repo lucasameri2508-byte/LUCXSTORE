@@ -1,0 +1,44 @@
+name: Build LUCXSTORE PS3 PKG
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-ps3:
+    runs-on: ubuntu-22.04
+    container: mayo2853/ps3dev-latest:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check toolchain
+        run: |
+          test -n "$PSL1GHT"
+          command -v ppu-gcc
+          command -v ppu-g++
+          command -v rsx-cgc
+      - name: Build SELF and PKG
+        run: |
+          make -C ps3 clean
+          make -C ps3
+          make -C ps3 pkg
+          test -s ps3/LUCXSTORE.pkg
+      - name: Stage package
+        run: |
+          mkdir -p dist
+          cp ps3/LUCXSTORE.pkg dist/LUCXSTORE.pkg
+          sha256sum dist/LUCXSTORE.pkg > dist/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LUCXSTORE-PS3-PKG
+          path: dist/*
+          if-no-files-found: error
+      - name: Publish tagged release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: LUCXSTORE ${{ github.ref_name }}
+          generate_release_notes: true
+          files: dist/*
