@@ -7,7 +7,6 @@
 
 #include <sysutil/video.h>
 
-#include <rsxdebugfontrenderer.h>
 
 #include "rsxutil.h"
 
@@ -42,7 +41,6 @@ static size_t RESOLUTION_ID_COUNT = sizeof(sResolutionIds)/sizeof(u32);
 
 static u32 sLabelVal = 1;
 
-static RSXDebugFontRenderer *debugFontRenderer;
 
 static void waitFinish()
 {
@@ -180,7 +178,6 @@ void init_screen(void *host_addr,u32 size)
 	depth_buffer = (u32*)rsxMemalign(64, display_height*depth_pitch);
 	rsxAddressToOffset(depth_buffer,&depth_offset);
 
-	debugFontRenderer = new RSXDebugFontRenderer(context);
 }
 
 void waitflip()

@@ -13,25 +13,16 @@ jobs:
     container: mayo2853/ps3dev-latest:latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check PS3 toolchain and locate shader compiler
+      - name: Check PS3 toolchain
         run: |
           test -n "$PSL1GHT"
           command -v ppu-gcc
           command -v ppu-g++
-          if command -v rsx-cgc >/dev/null 2>&1; then
-            echo "RSX_CG_COMPILER=$(command -v rsx-cgc)" >> "$GITHUB_ENV"
-          elif command -v cgcomp >/dev/null 2>&1; then
-            echo "RSX_CG_COMPILER=$(command -v cgcomp)" >> "$GITHUB_ENV"
-          else
-            echo "No PSL1GHT RSX shader compiler found in the container."
-            find /usr/local/ps3dev -type f -iname '*cgc*' -print || true
-            exit 1
-          fi
       - name: Build SELF and PKG
         run: |
           make -C ps3 clean
-          make -C ps3 CGCOMP="$RSX_CG_COMPILER"
-          make -C ps3 pkg CGCOMP="$RSX_CG_COMPILER"
+          make -C ps3
+          make -C ps3 pkg
           test -s ps3/LUCXSTORE.pkg
       - name: Stage package
         run: |
@@ -44,7 +35,17 @@ jobs:
           path: dist/*
           if-no-files-found: error
           retention-days: 30
-      - name: Publish tagged release
+      - name: Publish alpha Release from main
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0
+          target_commitish: ${{ github.sha }}
+          name: LUCXSTORE v0.1.0
+          prerelease: true
+          generate_release_notes: true
+          files: dist/*
+      - name: Publish tagged Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
