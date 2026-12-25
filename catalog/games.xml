@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog category="games" version="1">
+ <item id="sample-game" status="placeholder"><title>Ejemplo de juego autorizado</title><description>Ficha de ejemplo; reemplazar por contenido que se pueda distribuir legalmente.</description><version>1.0</version><size>Por definir</size><cover>../web/assets/covers/placeholder.svg</cover><logo/><downloadUrl/><license>Por confirmar</license></item>
+</catalog>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<categories version="1">
+ <category id="games" label="Juegos" catalog="games.xml"/>
+ <category id="homebrews" label="Homebrews" catalog="homebrews.xml"/>
+ <category id="ports" label="Ports" catalog="ports.xml"/>
+ <category id="fix" label="Fix" catalog="fixes.xml"/>
+ <category id="credits" label="Créditos" catalog="credits.xml"/>
+</categories>
