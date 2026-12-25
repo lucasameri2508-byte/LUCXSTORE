@@ -1,10 +1,9 @@
 .SUFFIXES:
+PS3_ROOT := $(abspath $(dir $(firstword $(MAKEFILE_LIST))))
 ifeq ($(strip $(PSL1GHT)),)
 $(error "Please set PSL1GHT in your environment")
 endif
 include $(PSL1GHT)/ppu_rules
-
-PS3_ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 
 TARGET := LUCXSTORE
 BUILD := build
@@ -17,7 +16,6 @@ INCLUDES := include
 TITLE := LUCXSTORE
 APPID := LUCXSTR01
 CONTENTID := UP0001-$(APPID)_00-0000000000000
-PKGFILES := release
 CFLAGS = -O2 -Wall -mcpu=cell $(MACHDEP) $(INCLUDE)
 CXXFLAGS = $(CFLAGS)
 LDFLAGS = $(MACHDEP) -Wl,-Map,$(notdir $@).map
