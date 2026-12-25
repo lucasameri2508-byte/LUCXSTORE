@@ -1,1 +1,51 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e1b"><title>LUCXSTORE — PS3 Homebrew Store</title><link rel="icon" href="assets/brand-mark.svg"><link rel="stylesheet" href="style.css"></head><body><header><a class="brand" href="./"><img src="assets/brand-mark.svg">LUCX<span>STORE</span><small>PLAYSTATION 3 CATALOG</small></a><label class="online">● CATÁLOGO COMUNITARIO <b>ALPHA 0.1</b></label></header><main><section class="hero"><div><p class="eyebrow">✦ TU BIBLIOTECA PARA PS3</p><h1>Descubrí algo<br><em>nuevo para jugar.</em></h1><p class="intro">Un catálogo comunitario de homebrew, ports y proyectos para PlayStation 3. Todo ordenado en un solo lugar.</p><a class="cta" href="#catalog">EXPLORAR CATÁLOGO　↘</a></div><div class="console"><b>L</b><span>PS3 · HEN</span></div></section><section id="catalog"><div class="heading"><div><p class="eyebrow">BIBLIOTECA DIGITAL</p><h2>Explorar <em>contenido</em></h2></div><input id="search" type="search" placeholder="Buscar en LUCXSTORE..."></div><div class="layout"><aside><p class="eyebrow">CATEGORÍAS</p><nav id="category-nav"></nav><div class="aside-card"><b>¿Tenés un proyecto?</b><p>Sumá contenido propio o autorizado al catálogo.</p><a href="https://github.com/lucasameri2508-byte/LUCXSTORE">VER EN GITHUB ↗</a></div></aside><div class="content"><div class="catalog-title"><h3 id="catalog-title">Juegos</h3><span id="item-count">CARGANDO...</span></div><div id="catalog-grid" class="grid">Cargando catálogo...</div><p id="empty" hidden>No encontramos resultados.</p></div></div></section></main><footer><b>LUCX<span>STORE</span></b><p>Proyecto independiente de homebrew para PS3. No afiliado a Sony.</p><a href="https://github.com/lucasameri2508-byte/LUCXSTORE">GITHUB ↗</a></footer><dialog id="detail"><button id="close">×</button><div id="detail-body"></div></dialog><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080e1b">
+  <meta name="description" content="LUCXSTORE: catálogo comunitario de juegos homebrew, aplicaciones y ports para PlayStation 3.">
+  <title>LUCXSTORE — PS3 Homebrew Store</title>
+  <link rel="icon" href="assets/brand-mark.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="assets/brand-mark.svg" alt="">LUCX<span>STORE</span><small>PLAYSTATION 3 CATALOG</small></a>
+  <label class="online"><i></i> CATÁLOGO COMUNITARIO <b>ALPHA 0.2</b></label>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">✦ TU BIBLIOTECA PARA PS3</p>
+      <h1>DESCUBRÍ ALGO<br><em>NUEVO PARA JUGAR.</em></h1>
+      <p class="intro">Juegos homebrew, aplicaciones útiles y ports para PlayStation 3. Cada ficha incluye su fuente original y los requisitos importantes.</p>
+      <a class="cta" href="#catalog">EXPLORAR CATÁLOGO <span>↘</span></a>
+    </div>
+    <div class="hero-art" aria-label="Arte original de LUCXSTORE">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="store-device"><div class="device-screen"><b>L</b><span>LUCX<br>STORE</span></div><div class="device-base"></div></div>
+      <div class="float-card card-a">PS3 <small>HEN READY</small></div>
+      <div class="float-card card-b">HOMEbrew <small>COMMUNITY</small></div>
+    </div>
+  </section>
+  <section id="catalog">
+    <div class="heading">
+      <div><p class="eyebrow">BIBLIOTECA DIGITAL</p><h2>EXPLORAR <em>CONTENIDO</em></h2></div>
+      <input id="search" type="search" placeholder="Buscar juegos y aplicaciones..." aria-label="Buscar catálogo">
+    </div>
+    <div class="layout">
+      <aside><p class="eyebrow">CATEGORÍAS</p><nav id="category-nav" aria-label="Categorías"></nav>
+        <div class="aside-card"><b>CATÁLOGO ABIERTO</b><p>Solo se muestran proyectos homebrew y fuentes originales. Los ports pueden requerir archivos propios del juego.</p><a href="https://github.com/lucasameri2508-byte/LUCXSTORE">VER PROYECTO EN GITHUB ↗</a></div>
+      </aside>
+      <div class="content">
+        <div class="catalog-title"><h3 id="catalog-title">Juegos</h3><span id="item-count">CARGANDO...</span></div>
+        <div id="catalog-grid" class="grid" aria-live="polite">Cargando catálogo...</div>
+        <p id="empty" class="empty" hidden>No encontramos resultados en esta categoría.</p>
+        <p id="load-error" class="load-error" hidden>No se pudo cargar el catálogo. Recargá la página o revisá la conexión.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><b>LUCX<span>STORE</span></b><p>Proyecto independiente de homebrew para PS3. No afiliado a Sony.</p><a href="https://github.com/lucasameri2508-byte/LUCXSTORE">GITHUB ↗</a></footer>
+<dialog id="detail"><button id="close" aria-label="Cerrar">×</button><div id="detail-body"></div></dialog>
+<script src="app.js"></script>
+</body></html>

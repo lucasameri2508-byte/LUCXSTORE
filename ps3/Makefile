@@ -4,10 +4,15 @@ $(error "Please set PSL1GHT in your environment")
 endif
 include $(PSL1GHT)/ppu_rules
 
+PS3_ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
+
 TARGET := LUCXSTORE
 BUILD := build
 SOURCES := source
 DATA := data
+ICON0 := $(PS3_ROOT)/assets/ICON0.PNG
+SFOXML := $(PS3_ROOT)/sfo.xml
+PKGFILES := $(PS3_ROOT)/release
 INCLUDES := include
 TITLE := LUCXSTORE
 APPID := LUCXSTR01

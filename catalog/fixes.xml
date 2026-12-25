@@ -1,2 +1,3 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<catalog category="fix" version="1"><item id="sample-fix" status="placeholder"><title>Ejemplo de Fix</title><description>Ficha de ejemplo para un parche o corrección autorizada.</description><version>1.0</version><size>Por definir</size><cover>../web/assets/covers/placeholder.svg</cover><logo/><downloadUrl/><license>Por confirmar</license></item></catalog>
+<catalog category="fix" version="2">
+</catalog>

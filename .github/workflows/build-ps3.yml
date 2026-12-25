@@ -18,6 +18,11 @@ jobs:
           test -n "$PSL1GHT"
           command -v ppu-gcc
           command -v ppu-g++
+      - name: Check branded package assets
+        run: |
+          test -s ps3/assets/ICON0.PNG
+          test -s ps3/release/PIC1.PNG
+          test -s ps3/sfo.xml
       - name: Build SELF and PKG
         run: |
           make -C ps3 clean
@@ -39,9 +44,9 @@ jobs:
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.1.0
+          tag_name: v0.2.0
           target_commitish: ${{ github.sha }}
-          name: LUCXSTORE v0.1.0
+          name: LUCXSTORE v0.2.0
           prerelease: true
           generate_release_notes: true
           files: dist/*
